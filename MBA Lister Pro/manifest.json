@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "MBA Lister Pro",
+  "description": "Amazon Merch Product & Color Selector",
+  "version": "1.0.0",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+
+  "host_permissions": [
+    "https://merch.amazon.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://merch.amazon.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "side_panel": {
+    "default_path": "popup/sidepanel.html"
+  },
+
+  "action": {
+    "default_title": "MBA Side Panel Pro"
+  }
+}
